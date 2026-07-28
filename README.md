@@ -5,6 +5,14 @@ Root nélküli auto-clicker Android-ra: egy lebegő overlay panelről vezérelve
 pontjain, pontonként állítható késleltetéssel és nyomva tartással, profilokba
 mentve.
 
+## Letöltés
+
+A legfrissebb `main`-build APK-ja mindig a
+[**latest** release](https://github.com/9hm2/Auto-Clicker-Android/releases/tag/latest)
+alól tölthető le — a CI minden `main`-re menő push után automatikusan frissíti.
+Verziózott kiadások: `v*` tag pusholásával készülnek (lásd
+`.github/workflows/release.yml`).
+
 ## Használat
 
 1. Telepítés után az app végigvezet két engedélyen:

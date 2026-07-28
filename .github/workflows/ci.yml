@@ -9,6 +9,10 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+# A "latest" release frissítéséhez kell a write; PR-oknál a token amúgy is read-only
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -48,3 +52,24 @@ jobs:
           path: |
             app/build/reports/
             app/build/test-results/
+
+      # Main-re menő pushnál a friss APK felkerül a "latest" release-be,
+      # így mindig ugyanarról a linkről letölthető a legújabb build.
+      - name: Move latest tag
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          git tag -f latest
+          git push -f origin latest
+
+      - name: Publish latest release
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: Legfrissebb build (main)
+          prerelease: true
+          body: |
+            Automatikus build a `main` branch legfrissebb commitjából
+            (${{ github.sha }}). Az APK a repóban commitolt közös debug
+            kulccsal van aláírva, így mindig telepíthető a korábbi verzió fölé.
+          files: app/build/outputs/apk/debug/*.apk
