@@ -20,10 +20,15 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
 
+      # Ha nincs beállítva a secret, nem hozunk létre release.jks-t —
+      # ilyenkor a build a commitolt debug kulccsal ír alá.
       - name: Decode keystore
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
-        run: echo "$KEYSTORE_BASE64" | base64 -d > app/release.jks
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > app/release.jks
+          fi
 
       - name: Build release
         env:

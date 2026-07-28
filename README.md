@@ -30,8 +30,18 @@ helyükön maradnak.
 ./gradlew assembleDebug
 ```
 
-Követelmények: JDK 17+, Android SDK (compileSdk 36). Release build és aláírás:
-lásd `.github/workflows/release.yml` és a `PLAN.md` Secrets táblázatát.
+Követelmények: JDK 17+, Android SDK (compileSdk 36).
+
+### Aláírás
+
+A repóban commitolt, megosztott debug keystore van (`app/debug.keystore`,
+jelszó: `android`), így **minden build — lokális és CI — ugyanazzal a kulccsal
+írja alá az APK-t**, és a CI-ból letöltött APK mindig telepíthető a korábbi
+fölé. Ez a kulcs szándékosan nem titok; éles terjesztéshez ne ezt használd.
+
+Ha valódi release kulcsot állítasz be (GitHub Secrets, lásd `PLAN.md` és
+`.github/workflows/release.yml`), a tag-re készülő release APK azzal készül;
+secrets nélkül a release build is a debug kulcsra esik vissza.
 
 ## Ismert korlátok
 

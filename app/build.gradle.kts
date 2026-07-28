@@ -20,6 +20,14 @@ android {
     }
 
     signingConfigs {
+        // Commitolt debug keystore: minden build (lokális és CI) ugyanazzal a
+        // kulccsal írja alá az APK-t, így mindig frissíthető egymásra.
+        getByName("debug") {
+            storeFile = file("debug.keystore")
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+        }
         create("release") {
             val ks = file("release.jks")
             if (ks.exists()) {
@@ -39,9 +47,13 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro",
             )
+            // Ha nincs release.jks, a debug kulccsal írunk alá — így a
+            // release APK is telepíthető és frissíthető marad.
             val releaseSigning = signingConfigs.getByName("release")
-            if (releaseSigning.storeFile != null) {
-                signingConfig = releaseSigning
+            signingConfig = if (releaseSigning.storeFile != null) {
+                releaseSigning
+            } else {
+                signingConfigs.getByName("debug")
             }
         }
     }

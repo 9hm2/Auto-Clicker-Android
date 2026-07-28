@@ -216,3 +216,10 @@ Kódbeli eltérések az eredeti tervhez képest:
 - **Törléskor a pontok újraszámozódnak** (nem marad lyuk a sorszámokban).
 - A JetBrains Mono helyett rendszer-monospace fontot használunk — külön font
   asset nélkül.
+- **Megosztott debug keystore a repóban** (`app/debug.keystore`, standard
+  `androiddebugkey`/`android` credentialökkel): minden debug build — lokális
+  és CI — ugyanazzal a kulccsal van aláírva, így a CI artifact APK mindig
+  frissíthető a korábban telepített fölé. A `.gitignore` `*.keystore` szabálya
+  alól ez kivétel. Release keystore (`release.jks`) hiányában a release build
+  is erre esik vissza. Ez a kulcs szándékosan publikus — éles terjesztéshez
+  továbbra is a Secrets-ből jövő `release.jks` való.
