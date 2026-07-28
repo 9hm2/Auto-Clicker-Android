@@ -1,0 +1,52 @@
+# Auto Clicker (Android)
+
+Root nélküli auto-clicker Android-ra: egy lebegő overlay panelről vezérelve
+`AccessibilityService.dispatchGesture()`-rel kattint a képernyő megadott
+pontjain, pontonként állítható késleltetéssel és nyomva tartással, profilokba
+mentve.
+
+## Használat
+
+1. Telepítés után az app végigvezet két engedélyen:
+   - **Megjelenítés más appok fölött** — a lebegő panelhez,
+   - **Kisegítő lehetőségek szolgáltatás** — a kattintások végrehajtásához.
+2. A **Start** gomb elindítja az overlay-t: megjelenik a vezérlősáv
+   (indítás/leállítás, új pont, bezárás), amit drag-gel bárhová húzhatsz.
+3. A **＋** gombbal veszel fel pontokat. A számozott markerek drag-gel
+   mozgathatók; koppintásra beállítópanel nyílik (késleltetés ms, nyomva
+   tartás ms, engedélyezés, törlés).
+4. A ▶ gomb indítja a ciklust: a pontok sorrendben, a beállított
+   késleltetésekkel kattintanak, amíg le nem állítod (■ gomb vagy a
+   notification **Leállítás** gombja).
+5. A pontok automatikusan az aktív profilba mentődnek; a főképernyőn
+   profilt válthatsz, átnevezhetsz, törölhetsz.
+
+A pontok normalizált koordinátán tárolódnak, így képernyőforgatás után is a
+helyükön maradnak.
+
+## Build
+
+```bash
+./gradlew assembleDebug
+```
+
+Követelmények: JDK 17+, Android SDK (compileSdk 36). Release build és aláírás:
+lásd `.github/workflows/release.yml` és a `PLAN.md` Secrets táblázatát.
+
+## Ismert korlátok
+
+- `FLAG_SECURE` ablakokba (bank, DRM) a gesture nem jut be.
+- Sok játék anti-cheatje kiszűri az injektált (szintetikus) eseményeket.
+- A `delay()` pontossága kb. ±10–15 ms; doze/battery optimalizáció alatt
+  romolhat. Ha ennél pontosabb kell, az Shizuku + `input tap` terület — külön
+  projekt.
+- Az accessibility API használata miatt az app reálisan **sideload / F-Droid**
+  terjesztésű; Play Store-hoz külön indoklás kellene.
+- Agresszív gyártói háttérkorlátozás (Xiaomi, Huawei, Samsung) leölheti a
+  foreground service-t — engedélyezd az apphoz az „Autostart" / „Nincs
+  akkumulátor-korlátozás" beállítást.
+
+## Fejlesztés
+
+A fejlesztési terv és a fázisok: [PLAN.md](PLAN.md). CI: GitHub Actions
+(`ktlint`, `detekt`, Android lint, unit tesztek, debug APK artifact).

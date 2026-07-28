@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Auto Clicker</string>
+    <string name="accessibility_service_label">Auto Clicker kattintó szolgáltatás</string>
+    <string name="accessibility_service_description">Az Auto Clicker ezzel a szolgáltatással hajtja végre a felhasználó által megadott pontokon a kattintásokat. A szolgáltatás nem olvas képernyőtartalmat, csak gesztusokat küld.</string>
+
+    <string name="notification_channel_name">Auto-clicker állapot</string>
+    <string name="notification_title">Auto-clicker fut</string>
+    <string name="notification_text">A vezérlőpanel a képernyőn látható.</string>
+    <string name="notification_action_stop">Leállítás</string>
+
+    <string name="overlay_start">Indítás</string>
+    <string name="overlay_stop">Stop</string>
+    <string name="overlay_add_point">Új pont</string>
+    <string name="overlay_close">Bezárás</string>
+
+    <string name="point_settings_title">%1$d. pont beállításai</string>
+    <string name="point_delay_label">Késleltetés (ms)</string>
+    <string name="point_hold_label">Nyomva tartás (ms)</string>
+    <string name="point_enabled_label">Engedélyezve</string>
+    <string name="point_delete">Törlés</string>
+    <string name="point_ok">Kész</string>
+</resources>

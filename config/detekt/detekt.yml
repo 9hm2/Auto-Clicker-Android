@@ -1,0 +1,31 @@
+style:
+  MagicNumber:
+    active: false
+  MaxLineLength:
+    # összhangban a ktlint .editorconfig-beli 140-ével
+    maxLineLength: 140
+  UnusedPrivateMember:
+    ignoreAnnotated: ['Preview']
+  ReturnCount:
+    max: 4
+
+naming:
+  FunctionNaming:
+    ignoreAnnotated: ['Composable']
+  MatchingDeclarationName:
+    # Compose screen fájlok: kis state-osztály + composable-ök egy fájlban
+    active: false
+  TopLevelPropertyNaming:
+    constantPattern: '[A-Z][A-Za-z0-9]*|[A-Z][_A-Z0-9]*'
+
+complexity:
+  LongMethod:
+    ignoreAnnotated: ['Composable']
+  LongParameterList:
+    ignoreAnnotated: ['Composable']
+    functionThreshold: 7
+    constructorThreshold: 8
+  TooManyFunctions:
+    # az OverlayService életciklus + overlay-kezelés miatt indokoltan nagy
+    thresholdInClasses: 25
+    thresholdInFiles: 30
