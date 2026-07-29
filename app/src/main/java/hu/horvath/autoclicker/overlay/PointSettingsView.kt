@@ -31,10 +31,21 @@ class PointSettingsView(
             context.getString(R.string.point_settings_title, point.id)
         val editDelay = findViewById<EditText>(R.id.editDelay)
         val editHold = findViewById<EditText>(R.id.editHold)
+        val checkContinuous = findViewById<CheckBox>(R.id.checkContinuous)
         val checkEnabled = findViewById<CheckBox>(R.id.checkEnabled)
         editDelay.setText(point.delayMs.toString())
         editHold.setText(point.holdMs.toString())
+        checkContinuous.isChecked = point.continuousHold
         checkEnabled.isChecked = point.enabled
+
+        // Folyamatos tartásnál a késleltetés/tartás mezőknek nincs szerepe
+        fun refreshFieldStates() {
+            val editable = !checkContinuous.isChecked
+            editDelay.isEnabled = editable
+            editHold.isEnabled = editable
+        }
+        refreshFieldStates()
+        checkContinuous.setOnCheckedChangeListener { _, _ -> refreshFieldStates() }
 
         findViewById<Button>(R.id.btnOk).setOnClickListener {
             val delay = editDelay.text.toString().toLongOrNull() ?: point.delayMs
@@ -44,6 +55,7 @@ class PointSettingsView(
                     delayMs = delay.coerceIn(ClickPoint.MIN_DELAY_MS, ClickPoint.MAX_DELAY_MS),
                     holdMs = hold.coerceIn(ClickPoint.MIN_HOLD_MS, ClickPoint.MAX_HOLD_MS),
                     enabled = checkEnabled.isChecked,
+                    continuousHold = checkContinuous.isChecked,
                 ),
             )
         }

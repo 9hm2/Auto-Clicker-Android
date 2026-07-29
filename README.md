@@ -23,6 +23,10 @@ Verziózott kiadások: `v*` tag pusholásával készülnek (lásd
 3. A **＋** gombbal veszel fel pontokat. A számozott markerek drag-gel
    mozgathatók; koppintásra beállítópanel nyílik (késleltetés ms, nyomva
    tartás ms, engedélyezés, törlés).
+   - A **Folyamatos nyomva tartás** kapcsolóval a pont nem kattint, hanem a
+     futás teljes ideje alatt lenyomva marad (pl. játékbeli futás-gomb). Az
+     ilyen pontot a markerén ∞ jelöli, és a többi pont közben normálisan
+     kattint.
 4. A ▶ gomb indítja a ciklust: a pontok sorrendben, a beállított
    késleltetésekkel kattintanak, amíg le nem állítod (■ gomb vagy a
    notification **Leállítás** gombja).

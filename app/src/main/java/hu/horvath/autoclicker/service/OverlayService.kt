@@ -157,6 +157,7 @@ class OverlayService : Service() {
             point = marker.point,
             onSave = { updated ->
                 marker.point = updated
+                marker.refreshLabel()
                 hideSettings()
                 persistProfile()
             },
@@ -206,13 +207,24 @@ class OverlayService : Service() {
         if (points.none { it.enabled }) return
         hideSettings()
         persistProfile()
-        engine.start(points) { point ->
-            val size = screenSize()
-            service.click(
-                Coords.toPixel(point.xNorm, size.x).toFloat(),
-                Coords.toPixel(point.yNorm, size.y).toFloat(),
-                point.holdMs,
-            )
+        engine.start(points, clickerFor(service))
+    }
+
+    private fun clickerFor(service: ClickAccessibilityService): ClickEngine.Clicker {
+        fun pixelX(point: ClickPoint) = Coords.toPixel(point.xNorm, screenSize().x).toFloat()
+        fun pixelY(point: ClickPoint) = Coords.toPixel(point.yNorm, screenSize().y).toFloat()
+        return object : ClickEngine.Clicker {
+            override suspend fun tap(point: ClickPoint) {
+                service.tap(pixelX(point), pixelY(point), point.holdMs)
+            }
+
+            override suspend fun startHold(point: ClickPoint) {
+                service.startHold(point.id, pixelX(point), pixelY(point))
+            }
+
+            override suspend fun stopHold(point: ClickPoint) {
+                service.stopHold(point.id)
+            }
         }
     }
 

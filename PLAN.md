@@ -216,6 +216,16 @@ Kódbeli eltérések az eredeti tervhez képest:
 - **Törléskor a pontok újraszámozódnak** (nem marad lyuk a sorszámokban).
 - A JetBrains Mono helyett rendszer-monospace fontot használunk — külön font
   asset nélkül.
+- **Folyamatos nyomva tartás pontonként** (`ClickPoint.continuousHold`): az
+  így megjelölt pont a futás elején lenyomódik és a leállításig nyomva marad,
+  a többi pont közben ciklikusan kattint. Mivel egy új `dispatchGesture`
+  megszakítaná a folyamatban lévő gesztust, a tartás láncolt
+  `continueStroke` szegmensekkel megy (250 ms-onként), és a kattintások a
+  tartott ujjakkal **közös** `GestureDescription`-be fésülve kerülnek
+  kiküldésre (`ClickAccessibilityService.dispatchWithHolds`). Megszakadó
+  gesztus (pl. a felhasználó képernyőt érint) után a lánc újraindul — az ujj
+  egy pillanatra felemelkedik. Az engine `Clicker` interfészt kap
+  (`tap`/`startHold`/`stopHold`), unit tesztekkel.
 - **Megosztott debug keystore a repóban** (`app/debug.keystore`, standard
   `androiddebugkey`/`android` credentialökkel): minden debug build — lokális
   és CI — ugyanazzal a kulccsal van aláírva, így a CI artifact APK mindig

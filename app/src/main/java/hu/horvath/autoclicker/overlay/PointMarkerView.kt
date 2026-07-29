@@ -49,7 +49,8 @@ class PointMarkerView(
     }
 
     fun refreshLabel() {
-        text = point.id.toString()
+        // A ∞ jelzi, hogy a pont folyamatos nyomva tartásra van állítva
+        text = if (point.continuousHold) "${point.id}∞" else point.id.toString()
         alpha = if (point.enabled) 1f else DISABLED_ALPHA
     }
 

@@ -14,6 +14,8 @@ data class ClickPoint(
     val delayMs: Long = DEFAULT_DELAY_MS,
     val holdMs: Long = DEFAULT_HOLD_MS,
     val enabled: Boolean = true,
+    /** Ha igaz, a pont a futás teljes ideje alatt folyamatosan nyomva van tartva. */
+    val continuousHold: Boolean = false,
 ) {
     companion object {
         const val DEFAULT_DELAY_MS = 500L

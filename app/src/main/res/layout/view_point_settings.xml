@@ -47,10 +47,17 @@
         android:typeface="monospace" />
 
     <CheckBox
-        android:id="@+id/checkEnabled"
+        android:id="@+id/checkContinuous"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
+        android:text="@string/point_continuous_label"
+        android:textColor="#FFFFFFFF" />
+
+    <CheckBox
+        android:id="@+id/checkEnabled"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
         android:text="@string/point_enabled_label"
         android:textColor="#FFFFFFFF" />
 

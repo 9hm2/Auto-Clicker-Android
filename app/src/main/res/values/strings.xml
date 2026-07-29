@@ -18,6 +18,7 @@
     <string name="point_delay_label">Késleltetés (ms)</string>
     <string name="point_hold_label">Nyomva tartás (ms)</string>
     <string name="point_enabled_label">Engedélyezve</string>
+    <string name="point_continuous_label">Folyamatos nyomva tartás</string>
     <string name="point_delete">Törlés</string>
     <string name="point_ok">Kész</string>
 </resources>
