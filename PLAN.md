@@ -226,6 +226,11 @@ Kódbeli eltérések az eredeti tervhez képest:
   gesztus (pl. a felhasználó képernyőt érint) után a lánc újraindul — az ujj
   egy pillanatra felemelkedik. Az engine `Clicker` interfészt kap
   (`tap`/`startHold`/`stopHold`), unit tesztekkel.
+  A leállítás többszörösen bebiztosított: minden gesture-várakozás időkorlátos
+  (elmaradó rendszer-callback nem ragaszthatja be a mutexet), a `stopHold`
+  előbb megszakítja a keep-alive ciklust, sikertelen láncolt felengedésnél
+  friss nem-folytatódó tapot küld tartalékként, és az `OverlayService` a motor
+  leállásakor védőhálóként `releaseAllHolds()`-ot hív.
 - **Megosztott debug keystore a repóban** (`app/debug.keystore`, standard
   `androiddebugkey`/`android` credentialökkel): minden debug build — lokális
   és CI — ugyanazzal a kulccsal van aláírva, így a CI artifact APK mindig

@@ -233,6 +233,13 @@ class OverlayService : Service() {
         // overlay-ünkön landolna a gesture.
         markers.forEach { it.setTouchable(!running) }
         panel?.setRunningUi(running)
+        if (!running) {
+            // Védőháló: leálláskor minden tartott pont garantáltan elengedésre
+            // kerül, akkor is, ha az engine-oldali stopHold valamiért elakadt.
+            ClickAccessibilityService.instance?.let { service ->
+                serviceScope.launch { runCatching { service.releaseAllHolds() } }
+            }
+        }
     }
 
     // ---- Perzisztencia / notification ----
